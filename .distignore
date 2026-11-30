@@ -3,3 +3,5 @@
 .distignore
 .gitignore
 .gitattributes
+.wordpress-org
+README.md

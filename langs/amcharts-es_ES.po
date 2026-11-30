@@ -1,0 +1,544 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: amCharts: Charts and Maps\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/amcharts-charts-and-maps\n"
+"POT-Creation-Date: 2026-11-30 13:25+0000\n"
+"PO-Revision-Date: 2026-11-30 00:00+0000\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: amcharts\n"
+
+#: includes/block.php:78
+msgid "(no title)"
+msgstr "(sin título)"
+
+#: includes/editing.php:11 includes/settings.php:290 includes/settings.php:441
+msgid "Resources"
+msgstr "Recursos"
+
+#: includes/editing.php:18 includes/settings.php:486
+msgid "HTML"
+msgstr "HTML"
+
+#: includes/editing.php:25 includes/settings.php:494
+msgid "JavaScript"
+msgstr "JavaScript"
+
+#: includes/editing.php:32
+msgid "Apply default code"
+msgstr "Aplicar código por defecto"
+
+#: includes/editing.php:39
+msgid "Chart tools"
+msgstr "Herramientas del gráfico"
+
+#: includes/editing.php:76 includes/settings.php:462
+msgid "Select a resource"
+msgstr "Selecciona un recurso"
+
+#: includes/editing.php:83 includes/settings.php:469
+msgid "Add"
+msgstr "Añadir"
+
+#: includes/editing.php:113 includes/editing.php:144
+msgid "Please use the following code <strong>$CHART$</strong> in place of the chart IDs or variables. It will be replaced with the proper, safe and unique chart ID when generating the page"
+msgstr "Usa el siguiente código <strong>$CHART$</strong> en lugar de los ID o variables del gráfico. Se sustituirá por un ID de gráfico adecuado, seguro y único al generar la página"
+
+#: includes/editing.php:162
+msgid "Select a chart type to apply"
+msgstr "Selecciona un tipo de gráfico para aplicar"
+
+#: includes/editing.php:167
+msgid "Apply"
+msgstr "Aplicar"
+
+#: includes/editing.php:171
+msgid "ATTENTION! When you select a chart type above and click \"Apply\", the content in Resources, HTML and JavaScript fields will be overwritten with the defaults set by the website administrator."
+msgstr "¡ATENCIÓN! Al seleccionar un tipo de gráfico arriba y hacer clic en «Aplicar», el contenido de los campos Recursos, HTML y JavaScript se sobrescribirá con los valores por defecto establecidos por el administrador del sitio."
+
+#: includes/editing.php:203
+msgid "Slug"
+msgstr "Slug"
+
+#: includes/editing.php:205
+msgid "Use this field to enter a user-friendly slug (ID) for your chart that can be used in shortcodes, i.e. [amcharts id=\"chart-1\"]"
+msgstr "Usa este campo para introducir un slug (ID) descriptivo para tu gráfico que se pueda usar en shortcodes, p. ej. [amcharts id=\"chart-1\"]"
+
+#: includes/editing.php:208
+msgid "Preview chart or map"
+msgstr "Vista previa del gráfico o mapa"
+
+#: includes/editing.php:251
+msgid "Shortcode"
+msgstr "Shortcode"
+
+#: includes/editing.php:301
+msgid "Insert chart or map"
+msgstr "Insertar gráfico o mapa"
+
+#: includes/editing.php:302
+msgid "Select a chart or map to insert"
+msgstr "Selecciona un gráfico o mapa para insertar"
+
+#: includes/editing.php:303 includes/settings.php:229
+msgid "Are you sure? This operation cannot be undone."
+msgstr "¿Seguro? Esta operación no se puede deshacer."
+
+#: includes/editing.php:319
+msgid "Local Charts"
+msgstr "Gráficos locales"
+
+#: includes/editing.php:320 includes/settings.php:243
+msgid "Chart Maker"
+msgstr "Chart Maker"
+
+#: includes/editing.php:325
+msgid "Paste a link to a chart published in Chart Maker"
+msgstr "Pega un enlace a un gráfico publicado en Chart Maker"
+
+#: includes/editing.php:327
+msgid "Publish your chart in amCharts Chart Maker, then paste its link into the field above."
+msgstr "Publica tu gráfico en amCharts Chart Maker y luego pega su enlace en el campo de arriba."
+
+#. translators: %s: example chart link
+#: includes/editing.php:330
+msgid "For example: %s"
+msgstr "Por ejemplo: %s"
+
+#: includes/editing.php:333
+msgid "Width (default: 600)"
+msgstr "Ancho (por defecto: 600)"
+
+#: includes/editing.php:334
+msgid "Height (default: 400)"
+msgstr "Alto (por defecto: 400)"
+
+#: includes/editing.php:335
+msgid "Insert"
+msgstr "Insertar"
+
+#: includes/editing.php:338 includes/settings.php:248
+msgid "Open Chart Maker"
+msgstr "Abrir Chart Maker"
+
+#: includes/editing.php:339
+msgid "Build charts and maps visually, no coding needed."
+msgstr "Crea gráficos y mapas de forma visual, sin necesidad de programar."
+
+#: includes/editing.php:344
+msgid "Start typing to search"
+msgstr "Empieza a escribir para buscar"
+
+#: includes/editing.php:375
+msgid "Please enter a chart URL"
+msgstr "Introduce la URL de un gráfico"
+
+#: includes/editing.php:422
+msgid "Search results"
+msgstr "Resultados de la búsqueda"
+
+#: includes/editing.php:425
+msgid "Recent charts"
+msgstr "Gráficos recientes"
+
+#: includes/preview.php:28
+msgid "amCharts Preview"
+msgstr "Vista previa de amCharts"
+
+#. Author of the plugin
+#: includes/settings.php:186 amcharts.php
+msgid "amCharts"
+msgstr "amCharts"
+
+#: includes/settings.php:191
+msgid "Version"
+msgstr "Versión"
+
+#: includes/settings.php:198
+msgid "This section specifies which major version of amCharts library is used."
+msgstr "Esta sección indica qué versión principal de la biblioteca amCharts se utiliza."
+
+#: includes/settings.php:204
+msgid "Switch Version"
+msgstr "Cambiar versión"
+
+#: includes/settings.php:210 includes/settings.php:213 includes/settings.php:216
+msgid "Switch to"
+msgstr "Cambiar a"
+
+#: includes/settings.php:221
+msgid "The following will happen when you click the button above:"
+msgstr "Al hacer clic en el botón de arriba ocurrirá lo siguiente:"
+
+#: includes/settings.php:222
+msgid "Resource list below will be updated automatically (custom resources will remain intact)."
+msgstr "La lista de recursos de abajo se actualizará automáticamente (los recursos personalizados se mantendrán intactos)."
+
+#: includes/settings.php:223
+msgid "Defaults will be replaced with the ones appropriate for the target version."
+msgstr "Los valores por defecto se sustituirán por los adecuados para la versión de destino."
+
+#: includes/settings.php:224
+msgid "The chart type list will slightly change as per target version capabilities."
+msgstr "La lista de tipos de gráfico cambiará ligeramente según las capacidades de la versión de destino."
+
+#: includes/settings.php:225
+msgid "Charts created previously will not be affected."
+msgstr "Los gráficos creados anteriormente no se verán afectados."
+
+#: includes/settings.php:250
+msgid "Prefer building charts visually? Create and publish a chart in amCharts Chart Maker, then paste its link on its own line in any post or page to embed it."
+msgstr "¿Prefieres crear gráficos de forma visual? Crea y publica un gráfico en amCharts Chart Maker y luego pega su enlace en una línea propia en cualquier entrada o página para incrustarlo."
+
+#: includes/settings.php:257
+msgid "Permissions"
+msgstr "Permisos"
+
+#: includes/settings.php:262
+msgid "User Capabilities"
+msgstr "Capacidades de usuario"
+
+#: includes/settings.php:268
+msgid "\"Page\" - Only users who can create pages on this website (e.g. Administrator, Editor) will be able to create and edit charts."
+msgstr "«Página»: solo los usuarios que pueden crear páginas en este sitio (p. ej., Administrador, Editor) podrán crear y editar gráficos."
+
+#: includes/settings.php:281
+msgid "\"Post\" - All users who can access admin interface and create posts, can create charts, including Contributor role."
+msgstr "«Entrada»: todos los usuarios que pueden acceder a la administración y crear entradas podrán crear gráficos, incluido el perfil Colaborador."
+
+#: includes/settings.php:295
+msgid "Resource Storage"
+msgstr "Almacenamiento de recursos"
+
+#: includes/settings.php:301
+msgid "Resources are stored remotely "
+msgstr "Los recursos se almacenan en remoto "
+
+#: includes/settings.php:303
+msgid "Load libraries from amCharts CDN service. As per amCharts <a href=\"https://github.com/amcharts/amcharts4/blob/master/dist/script/LICENSE\" target=\"_blank\">free use requirements</a>, the libraries will show a small branding link on the charts."
+msgstr "Carga las bibliotecas desde el servicio CDN de amCharts. Según los <a href=\"https://github.com/amcharts/amcharts4/blob/master/dist/script/LICENSE\" target=\"_blank\">requisitos de uso gratuito</a> de amCharts, las bibliotecas mostrarán un pequeño enlace de marca en los gráficos."
+
+#: includes/settings.php:304
+msgid "Commercial license holders can disable branding via code provided during purchase of such license."
+msgstr "Los titulares de una licencia comercial pueden desactivar la marca mediante el código proporcionado al comprar dicha licencia."
+
+#: includes/settings.php:316
+msgid "Resources are stored locally "
+msgstr "Los recursos se almacenan en local "
+
+#: includes/settings.php:318
+msgid "This allows you to load the libraries from the local server."
+msgstr "Esto te permite cargar las bibliotecas desde el servidor local."
+
+#: includes/settings.php:326
+msgid "Relative Resource URLs"
+msgstr "URL de recursos relativas"
+
+#: includes/settings.php:332
+msgid "Use relative resources URLs, instead of full URLs"
+msgstr "Usar URL de recursos relativas en lugar de URL completas"
+
+#: includes/settings.php:334
+msgid "NOTE: Changing this setting will not affect charts that are already created."
+msgstr "NOTA: Cambiar este ajuste no afectará a los gráficos ya creados."
+
+#: includes/settings.php:340
+msgid "Error Handling"
+msgstr "Gestión de errores"
+
+#: includes/settings.php:346
+msgid "Use exception handling on chart and map code (recommended)"
+msgstr "Usar gestión de excepciones en el código de gráficos y mapas (recomendado)"
+
+#: includes/settings.php:348
+msgid "If checked, the code for charts and maps will be wrapped with exception handling code (try / catch)."
+msgstr "Si se marca, el código de los gráficos y mapas se envolverá con código de gestión de excepciones (try / catch)."
+
+#: includes/settings.php:349
+msgid "This will make sure a faulty code does not prevent other JavaScript on the same page executing properly."
+msgstr "Así se garantiza que un código erróneo no impida que el resto del JavaScript de la misma página se ejecute correctamente."
+
+#: includes/settings.php:358
+msgid "Local Paths"
+msgstr "Rutas locales"
+
+#: includes/settings.php:359
+msgid "Enter paths to your amCharts folders. Separate them by line breaks. The paths must be relative to your web root."
+msgstr "Introduce las rutas a tus carpetas de amCharts, separadas por saltos de línea. Las rutas deben ser relativas a la raíz de tu web."
+
+#: includes/settings.php:368
+msgid "If you are not sure what to do, just unzip the amCharts archive you have downloaded and put into some directory under your web root. Then click \"Find them for me\"."
+msgstr "Si no sabes qué hacer, descomprime el archivo de amCharts que has descargado y colócalo en algún directorio dentro de la raíz de tu web. Luego haz clic en «Buscarlas por mí»."
+
+#: includes/settings.php:371
+msgid "Find them for me"
+msgstr "Buscarlas por mí"
+
+#: includes/settings.php:373
+msgid "amCharts library was not found on your server"
+msgstr "No se ha encontrado la biblioteca amCharts en tu servidor"
+
+#: includes/settings.php:381
+msgid "Resource List"
+msgstr "Lista de recursos"
+
+#: includes/settings.php:382
+msgid "This is a list of resources available for use. You will be able to select them while creating charts or maps."
+msgstr "Esta es la lista de recursos disponibles. Podrás seleccionarlos al crear gráficos o mapas."
+
+#: includes/settings.php:390
+msgid "Refresh the list"
+msgstr "Actualizar la lista"
+
+#: includes/settings.php:391
+msgid "Attention! Pressing this button will save current settings."
+msgstr "¡Atención! Al pulsar este botón se guardarán los ajustes actuales."
+
+#: includes/settings.php:399
+msgid "Custom Resources"
+msgstr "Recursos personalizados"
+
+#: includes/settings.php:400
+msgid "Add your own resources here. Full or relative URLs (we include them the way you have them here). Separate by line break."
+msgstr "Añade aquí tus propios recursos. URL completas o relativas (se incluirán tal como las escribas aquí). Sepáralas con saltos de línea."
+
+#: includes/settings.php:413
+msgid "Defaults"
+msgstr "Valores por defecto"
+
+#: includes/settings.php:419
+msgid "This section allows setting default resources, HTML and JavaScript code per chart/map type."
+msgstr "Esta sección permite establecer los recursos y el código HTML y JavaScript por defecto para cada tipo de gráfico/mapa."
+
+#: includes/settings.php:420
+msgid "When creating new chart or map entry, you will be able to select from one of these presets."
+msgstr "Al crear un nuevo gráfico o mapa, podrás elegir uno de estos preajustes."
+
+#: includes/settings.php:445
+msgid "We did not find libraries required for this chart type in your local storage."
+msgstr "No hemos encontrado en tu almacenamiento local las bibliotecas necesarias para este tipo de gráfico."
+
+#: includes/settings.php:446
+msgid "Make sure you hit the \"Refresh the list\" button higher on this page when you install them."
+msgstr "Asegúrate de pulsar el botón «Actualizar la lista», más arriba en esta página, cuando las instales."
+
+#: includes/settings.php:478
+msgid "I want to manage resource list myself"
+msgstr "Quiero gestionar yo mismo la lista de recursos"
+
+#: includes/settings.php:482
+msgid "If the above box unchecked, plugin will manage required resources and their urls for you. If this is checked, you're on your own ;)"
+msgstr "Si la casilla de arriba no está marcada, el plugin gestionará por ti los recursos necesarios y sus URL. Si está marcada, te las apañas tú solo ;)"
+
+#: includes/settings.php:491
+msgid "Enter the default HTML to populate new entries with. Use <strong>$CHART$</strong> symbol for safe and unique chart ids and variables."
+msgstr "Introduce el HTML por defecto con el que se rellenarán los nuevos elementos. Usa el símbolo <strong>$CHART$</strong> para obtener ID y variables de gráfico seguros y únicos."
+
+#: includes/settings.php:500
+msgid "Enter the default JavaScript to populate new entries with. Use <strong>$CHART$</strong> symbol for safe and unique chart ids and variables."
+msgstr "Introduce el JavaScript por defecto con el que se rellenarán los nuevos elementos. Usa el símbolo <strong>$CHART$</strong> para obtener ID y variables de gráfico seguros y únicos."
+
+#: includes/setup.php:19 includes/setup.php:29
+msgid "Charts &amp; Maps"
+msgstr "Gráficos y mapas"
+
+#: includes/setup.php:20
+msgid "Chart or Map"
+msgstr "Gráfico o mapa"
+
+#: includes/setup.php:21
+msgid "Add New"
+msgstr "Añadir nuevo"
+
+#: includes/setup.php:22
+msgid "Add New Chart or Map"
+msgstr "Añadir nuevo gráfico o mapa"
+
+#: includes/setup.php:23
+msgid "Edit Chart or Map"
+msgstr "Editar gráfico o mapa"
+
+#: includes/setup.php:24
+msgid "New Chart or Map"
+msgstr "Nuevo gráfico o mapa"
+
+#: includes/setup.php:25
+msgid "View Chart or Map"
+msgstr "Ver gráfico o mapa"
+
+#: includes/setup.php:26
+msgid "Search Charts &amp; Maps"
+msgstr "Buscar gráficos y mapas"
+
+#: includes/setup.php:27
+msgid "No charts or maps found"
+msgstr "No se han encontrado gráficos ni mapas"
+
+#: includes/setup.php:28
+msgid "No charts or maps found in Trash"
+msgstr "No se han encontrado gráficos ni mapas en la papelera"
+
+#: includes/utils.php:16 includes/utils.php:38 includes/utils.php:52
+msgid "XY"
+msgstr "XY"
+
+#: includes/utils.php:17 includes/utils.php:39 includes/utils.php:51
+msgid "Pie"
+msgstr "Circular"
+
+#: includes/utils.php:18
+msgid "Chord"
+msgstr "Cuerdas"
+
+#: includes/utils.php:19
+msgid "Force-Directed"
+msgstr "Dirigido por fuerzas"
+
+#: includes/utils.php:20 includes/utils.php:53
+msgid "Funnel"
+msgstr "Embudo"
+
+#: includes/utils.php:21 includes/utils.php:43 includes/utils.php:55
+msgid "Gauge"
+msgstr "Indicador"
+
+#: includes/utils.php:22 includes/utils.php:46 includes/utils.php:58
+msgid "Map"
+msgstr "Mapa"
+
+#: includes/utils.php:23
+msgid "Pack"
+msgstr "Empaquetado"
+
+#: includes/utils.php:24
+msgid "Partition"
+msgstr "Partición"
+
+#: includes/utils.php:25
+msgid "Pyramid"
+msgstr "Pirámide"
+
+#: includes/utils.php:26 includes/utils.php:42 includes/utils.php:54
+msgid "Radar"
+msgstr "Radar"
+
+#: includes/utils.php:27
+msgid "Sankey"
+msgstr "Sankey"
+
+#: includes/utils.php:28 includes/utils.php:57
+msgid "Stock"
+msgstr "Bursátil"
+
+#: includes/utils.php:29
+msgid "Sunburst"
+msgstr "Sunburst"
+
+#: includes/utils.php:30
+msgid "Tree"
+msgstr "Árbol"
+
+#: includes/utils.php:31 includes/utils.php:45
+msgid "Treemap"
+msgstr "Treemap"
+
+#: includes/utils.php:32
+msgid "Venn"
+msgstr "Venn"
+
+#: includes/utils.php:33
+msgid "WordCloud"
+msgstr "Nube de palabras"
+
+#: includes/utils.php:40
+msgid "Sliced"
+msgstr "Segmentado"
+
+#: includes/utils.php:41
+msgid "Sankey Diagram"
+msgstr "Diagrama de Sankey"
+
+#: includes/utils.php:44
+msgid "Chord Diagram"
+msgstr "Diagrama de cuerdas"
+
+#: includes/utils.php:50
+msgid "Serial"
+msgstr "Serie"
+
+#: includes/utils.php:56
+msgid "Gantt"
+msgstr "Gantt"
+
+#: lib/block/amcharts_block.js:28
+msgid "Select a chart or map…"
+msgstr "Selecciona un gráfico o mapa…"
+
+#: lib/block/amcharts_block.js:45 lib/block/amcharts_block.js:87 lib/block/amcharts_block.js:106
+msgid "amCharts: Chart or Map"
+msgstr "amCharts: gráfico o mapa"
+
+#: lib/block/amcharts_block.js:46
+msgid "Insert a chart or map created with the amCharts plugin."
+msgstr "Inserta un gráfico o mapa creado con el plugin amCharts."
+
+#: lib/block/amcharts_block.js:49 lib/block/amcharts_block.js:131
+msgid "chart"
+msgstr "gráfico"
+
+#: lib/block/amcharts_block.js:49 lib/block/amcharts_block.js:131
+msgid "map"
+msgstr "mapa"
+
+#: lib/block/amcharts_block.js:49 lib/block/amcharts_block.js:131
+msgid "amcharts"
+msgstr "amcharts"
+
+#: lib/block/amcharts_block.js:49
+msgid "graph"
+msgstr "gráfica"
+
+#: lib/block/amcharts_block.js:66
+msgid "Chart or map"
+msgstr "Gráfico o mapa"
+
+#: lib/block/amcharts_block.js:77
+msgid "Chart settings"
+msgstr "Ajustes del gráfico"
+
+#: lib/block/amcharts_block.js:89
+msgid "Select a chart or map to insert."
+msgstr "Selecciona un gráfico o mapa para insertar."
+
+#: lib/block/amcharts_block.js:90
+msgid "No charts or maps found. Create one under \"Charts & Maps\" first."
+msgstr "No se han encontrado gráficos ni mapas. Crea uno primero en «Gráficos y mapas»."
+
+#: lib/block/amcharts_block.js:96
+msgid "Prefer building charts visually?"
+msgstr "¿Prefieres crear gráficos de forma visual?"
+
+#: lib/block/amcharts_block.js:97
+msgid "Try Chart Maker"
+msgstr "Prueba Chart Maker"
+
+#: lib/block/amcharts_block.js:128
+msgid "amCharts Chart Maker"
+msgstr "amCharts Chart Maker"
+
+#: lib/block/amcharts_block.js:129
+msgid "Embed a chart or map published with amCharts Chart Maker."
+msgstr "Incrusta un gráfico o mapa publicado con amCharts Chart Maker."
+
+#. Plugin Name of the plugin
+#: amcharts.php
+msgid "amCharts: Charts and Maps"
+msgstr "amCharts: Charts and Maps"
+
+#. Description of the plugin
+#: amcharts.php
+msgid "Use this plugin to easily add interactive charts and maps using amChart's JavaScript Charts and JavaScript Maps products"
+msgstr "Usa este plugin para añadir fácilmente gráficos y mapas interactivos con los productos JavaScript Charts y JavaScript Maps de amCharts"

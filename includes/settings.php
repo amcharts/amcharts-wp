@@ -219,7 +219,7 @@ function amcharts_settings_show() {
             </p>
             <p>&nbsp;</p>
             <p class="description"><?php _e( 'The following will happen when you click the button above:', 'amcharts' ); ?></p>
-            <p class="description">- <?php _e( 'Resource list below will be updated automatically (custom reseources will remain intact).', 'amcharts' ); ?></p>
+            <p class="description">- <?php _e( 'Resource list below will be updated automatically (custom resources will remain intact).', 'amcharts' ); ?></p>
             <p class="description">- <?php _e( 'Defaults will be replaced with the ones appropriate for the target version.', 'amcharts' ); ?></p>
             <p class="description">- <?php _e( 'The chart type list will slightly change as per target version capabilities.', 'amcharts' ); ?></p>
             <p class="description"><strong>- <?php _e( 'Charts created previously will not be affected.', 'amcharts' ); ?></strong></p>
@@ -236,6 +236,19 @@ function amcharts_settings_show() {
             //   console.log(jQuery(ev.target).data("version"));
             // })
           </script>
+        </td>
+      </tr>
+      <tr valign="top">
+        <th scope="row">
+          <?php _e( 'Chart Maker', 'amcharts' ); ?>
+        </th>
+        <td>
+          <fieldset>
+            <p>
+              <a href="<?php echo esc_url( AMCHARTS_CHART_MAKER_URL ); ?>" target="_blank" rel="noopener" class="button"><?php _e( 'Open Chart Maker', 'amcharts' ); ?></a>
+            </p>
+            <p class="description"><?php _e( 'Prefer building charts visually? Create and publish a chart in amCharts Chart Maker, then paste its link on its own line in any post or page to embed it.', 'amcharts' ); ?></p>
+          </fieldset>
         </td>
       </tr>
     </tbody>
@@ -323,28 +336,6 @@ function amcharts_settings_show() {
         </td>
       </tr>
       
-      <?php if ( $settings['version'] == '3' ) { ?>
-      <tr valign="top" id="amcharts-live-editor-group" <?php
-        echo 'remote' == $settings['location'] ? 'style="display: none;"' : '';
-      ?>>
-        <th scope="row"><?php _e( 'Live Editor Integration', 'amcharts' ); ?></th>
-        <td>
-          <fieldset>
-            <p>
-              <label><input type="checkbox" name="own" value="1" id="amcharts-own-libraries" <?php
-                echo '1' == $settings['own'] ? ' checked="checked"' : '';
-              ?> /> <?php _e( 'Use local amCharts libraries for Live Editor-hosted charts', 'amcharts' ); ?></label>
-            </p>
-            <p class="description"><?php _e( 'If you want to display Live Editor-created charts without branding link:', 'amcharts' ); ?></p>
-            <p class="description">- <?php _e( 'Install commercial version of amCharts libraries.', 'amcharts' ); ?></p>
-            <p class="description">- <?php _e( 'Check "Resources are stored locally" above.', 'amcharts' ); ?></p>
-            <p class="description">- <?php _e( 'You may need to also click "Find them for me" button under "Local Paths".', 'amcharts' ); ?></p>
-            <p class="description">- <?php _e( 'Check "Use local amCharts libraries" above.', 'amcharts' ); ?></p>
-          </fieldset>
-        </td>
-      </tr>
-      <?php } ?>
-
       <tr valign="top">
         <th scope="row"><?php _e( 'Error Handling', 'amcharts' ); ?></th>
         <td>

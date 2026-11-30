@@ -317,23 +317,26 @@ function amcharts_admin_footer () {
 				<div class="amcharts-tabs">
 					<ul>
 						<li><a href="#tabs-local" class="active"><?php _e( 'Local Charts', 'amcharts' ); ?></a></li>
-						<li><a href="#tabs-live"><?php _e( 'Live Editor', 'amcharts' ); ?></a></li>
+						<li><a href="#tabs-live"><?php _e( 'Chart Maker', 'amcharts' ); ?></a></li>
 					</ul>
 				</div>
 				<div id="tabs-live" style="display: none;">
 					<p>
-						<input type="text" value="" id="live-editor-url" placeholder="<?php _e( 'Enter a URL to a chart created in Live Editor', 'amcharts' ); ?>" class="widefat" />
+						<input type="text" value="" id="live-editor-url" placeholder="<?php esc_attr_e( 'Paste a link to a chart published in Chart Maker', 'amcharts' ); ?>" class="widefat" />
 					</p>
-					<p class="description"><?php _e( 'Once you publish the chart in Live Editor, copy and paste it\'s URL into field above.', 'amcharts' ); ?></p>
-					<p class="description"><?php _e( 'I.e.: https://live.amcharts.com/NmU2Z/', 'amcharts' ); ?></p>
+					<p class="description"><?php _e( 'Publish your chart in amCharts Chart Maker, then paste its link into the field above.', 'amcharts' ); ?></p>
+					<p class="description"><?php
+						/* translators: %s: example chart link */
+						printf( __( 'For example: %s', 'amcharts' ), 'https://chart.amcharts.com/your-name/your-chart' );
+					?></p>
 					<p>
-						<input type="text" value="" id="live-editor-width" placeholder="<?php _e( 'Width (default: 400px)', 'amcharts' ); ?>" class="fat" />
-						<input type="text" value="" id="live-editor-height" placeholder="<?php _e( 'Height (default: 300px)', 'amcharts' ); ?>" class="fat" />
-						<input type="button" id="live-editor-ok" value="<?php _e( 'Insert', 'amcharts' ); ?>" class="button button-primary" />
+						<input type="text" value="" id="live-editor-width" placeholder="<?php esc_attr_e( 'Width (default: 600)', 'amcharts' ); ?>" class="fat" />
+						<input type="text" value="" id="live-editor-height" placeholder="<?php esc_attr_e( 'Height (default: 400)', 'amcharts' ); ?>" class="fat" />
+						<input type="button" id="live-editor-ok" value="<?php esc_attr_e( 'Insert', 'amcharts' ); ?>" class="button button-primary" />
 					</p>
 					<p>
-						<input type="button" value="<?php _e( 'Open Live Editor', 'amcharts' ); ?>" onclick="window.open('https://live.amcharts.com/');" class="button" />
-						<span class="description"><?php _e( 'This will open Live Editor in a new window', 'amcharts' ); ?></span>
+						<a href="<?php echo esc_url( AMCHARTS_CHART_MAKER_URL ); ?>" target="_blank" rel="noopener" class="button"><?php _e( 'Open Chart Maker', 'amcharts' ); ?></a>
+						<span class="description"><?php _e( 'Build charts and maps visually, no coding needed.', 'amcharts' ); ?></span>
 					</p>
 
 				</div>
@@ -377,23 +380,9 @@ function amcharts_admin_footer () {
 					var height = $( '#live-editor-height' ).val();
 					if ( '' != width ) embed += ' width="' + width + '"';
 					if ( '' != height ) embed += ' height="' + height + '"';
-					<?php
-					// use our own libraries?
-					$settings = get_option( 'amcharts_options', array( 'own' => 0, 'paths' => '' ) );
-					if ( '1' == $settings['own'] ) {
-						$paths = amcharts_split_libs( $settings['paths'] );
-						$path = array_shift( $paths );
-						$path = home_url( $path );
-						?>
-						embed += ' src="<?php echo $path; ?>" tkn="replaceDefault"';
-						<?php
-					}
-					?>
-					embed += ']' + url + '[/embed]'
+					embed += ']' + url + '[/embed]';
 					window.parent.tinyMCE.activeEditor.execCommand( 'mceInsertContent', false, embed );
-					//parent.tinyMCE.activeEditor.windowManager.close( window );
 					tb_remove();
-					console.log("closing");
 				});
 				$( '#live-editor-url' ).on('keyup change', function () {
 					$(this).removeClass( 'error' );

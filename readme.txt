@@ -1,141 +1,144 @@
 === amCharts: Charts and Maps ===
 Contributors: martynasma
-Tags: charts, maps, amcharts, ammap, javascript charts, javascript maps
+Tags: charts, maps, graphs, data visualization, amcharts
 Requires at least: 3.5
 Tested up to: 7.2.0
-Version: 1.4.8
-Stable tag: 1.4.8
+Version: 1.4.9
+Stable tag: 1.4.9
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Allows to easily add interactive charts and maps using amCharts libraries.
+Add interactive amCharts charts and maps to your posts and pages using a block, a shortcode or PHP.
 
 == Description ==
 
+WordPress strips JavaScript from post content, which makes adding interactive charts a hassle. This plugin, developed and maintained by amCharts, solves that.
+
+Create a chart or map once in the admin, then insert it anywhere:
+
+* **Block editor:** add the "amCharts: Chart or Map" block and pick a chart.
+* **Classic editor:** use the amCharts button in the editor toolbar.
+* **Shortcode:** `[amcharts id="my-chart"]`
+* **PHP:** `<?php amcharts_insert( 'my-chart' ); ?>`
+
+Prefer building charts visually? Make one in [amCharts Chart Maker](https://live.amcharts.com/), publish it, and paste its link on its own line in any post or page. The plugin embeds it automatically.
+
+Features:
+
+* Ready-made starting templates for 18 chart and map types: XY, pie, map, stock, gauge, Sankey, treemap, word cloud and more
+* Edit the HTML and JavaScript of each chart, and preview it before publishing
+* Load amCharts libraries from the amCharts CDN or from your own server
+* Only loads the libraries needed by the charts on the current page
+* Supports amCharts 5, 4 and 3
+* Embed charts published with amCharts Chart Maker by pasting their link
+* WPML-compatible
+* Translated into Spanish, French, Portuguese (Brazil and Portugal) and Lithuanian
+
 = Important disclaimer =
 
-This plugin loads JavaScript libraries from external amCharts CDN which is a free **service** provided by amCharts.
+By default, this plugin loads JavaScript libraries from the amCharts CDN, a free service provided by amCharts.
 
-amCharts provides their libraries completely free without any caps to functionality on a sole condition, that small contribution is automatically displayed on all chart produced by amCharts library. The contribution comes from amCharts libraries/service and is not added by this plugin.
+amCharts libraries are free to use, with full functionality, on the condition that a small amCharts logo is shown on each chart. The logo comes from the amCharts library, not from this plugin. Commercial license holders can remove it.
 
-Related links:
-* [Free usage terms / license of the amCharts library](https://github.com/amcharts/amcharts4/blob/master/dist/script/LICENSE)
+* [Free use license for amCharts 5](https://github.com/amcharts/amcharts5/blob/master/packages/shared/LICENSE)
+* [Commercial licenses](https://www.amcharts.com/online-store/licenses-explained/)
 * [amCharts privacy policy](https://www.amcharts.com/privacy-policy/)
-
-= What is it? =
-
-Ever tried getting JavaScript content into your Wordpress posts or pages? Yeah, that's impossible. WP strips down all
-the JavaScript.
-
-This makes adding JavaScript Charts and Maps a hassle.
-
-Developed and maintained by amCharts staff, this plugin solves the problem by allowing you to create chart code snippets, that then subsequently can be inserted into the
-posts or pages as a shortcode. (helpful button in TinyMCE is also there)
-
-You can also use a built-in PHP function to invoke the chart anywhere in your template:
-
-`<?php amcharts_insert( $chart_id ); ?>`
-
-The plugin has also many helpful functions:
-
-*   Easy switching between CDN-hosted or local chart/map libraries storage
-*   Setting defaults per chart type
-*   Automatically locating installed libraries and available resources
 
 == Installation ==
 
-Use Wordpress Plugin page to search and install the amCharts plugin.
+1. In your WordPress admin, go to Plugins → Add New and search for "amCharts".
+2. Install and activate the plugin.
+3. Go to Charts & Maps and pick a chart type (e.g. "+ XY" or "+ Pie") to start from a working template.
+4. Insert the chart into a post or page using the block, the shortcode or the classic editor button.
 
-If you choose to install in manually, make sure all the files from the downloaded archive are placed into your `/wp-content/plugins/amcharts/` directory.
+To install manually, upload the plugin files to `/wp-content/plugins/amcharts/`.
 
 == Frequently Asked Questions ==
 
-= Does this plugin work with the free/commercial versions of amCharts libraries? =
+= Does this plugin work with the free and commercial versions of amCharts? =
 
-Yes. You can either set the plugin to use publically available libraries loaded from www.amcharts.com or from your local server.
+Yes. Load the libraries from the amCharts CDN (free version), or host them on your own server (commercial version). Switch in Settings → Charts & Maps.
 
-= Which version of amCharts library does the plugin use?
+= Which version of amCharts does the plugin use? =
 
-Plugin will use amCharts 5 when installed anew. You are able to switch between versions in plugin's settings.
+New installs use amCharts 5. You can switch to amCharts 4 or 3 in the plugin settings. Existing charts are not changed when you switch.
 
-= Will I be able to visually edit settings and data? =
+= Can I edit charts visually? =
 
-No. This plugin allows editing a code directly in Wordpress admin as well as inserting the charts into posts or pages using shortcodes.
+Not in the plugin itself: there you edit the chart's HTML and JavaScript directly, starting from working code for each chart type.
 
-It's not a fully fledged chart/map editor. It's a plugin designed to get your chart/map code into Wordpress easily.
+To build charts visually, use [amCharts Chart Maker](https://live.amcharts.com/). Publish your chart there, then paste its link (e.g. `https://chart.amcharts.com/your-name/your-chart`) on its own line in a post or page, or use the "amCharts Chart Maker" block. In the classic editor, use the Chart Maker tab in the amCharts popup.
 
-= Do I need to include any JavaScript libraries in my theme code? =
+For examples and docs, see the [amCharts 5 documentation](https://docs.amcharts.com/v5/).
 
-Nope. The plugin will take care of that for you. The required JavaScript libraries will be included in the footer of the page automatically.
+= Do I need to include any JavaScript libraries in my theme? =
 
-Plugin will include only those libraries that are actually required to render the chart. If no charts are there on the page, no additional libraries will be included.
+No. The plugin adds the required libraries to the page footer automatically, and only on pages that contain charts.
 
-Let's keep the footprint small ;)
-
-= Can I insert a chart directly from my PHP code rather than shortcode? =
-
-Yes. Use the following PHP code:
-
-`<?php amcharts_insert( $chart_id ); ?>`
-
-Or, you can retrieve the chart object using following function:
-
-`<?php amcharts_get( $chart_id ); ?>`
-
-This will return an object with the following properties:
-
-*   title - a chart title
-*   post - a reference to original WP post object
-*   resources - a list of resource urls
-*   html - HTML code
-*   javascript - JavaScript code
-
-= Can I pass custom parameters to chart code via shortcode? =
-
-Yes, starting from version 1.0.7.
-
-Any parameter prefixed with "data-" will be passed into chart code via global AmCharts.wpChartData object.
-
-I.e.:
-
-`[amcharts id="pie-1" data-file="data1.csv" data-sort="asc"]`
-
-The above shortcode will insert the following code **before** actual chart code:
-
-`AmCharts.wpChartData = {
-  "file": "data1.csv",
-  "sort": "asc"
-}`
-
-You can then reference those passed variables in your chart code. I.e.:
-
-`alert( AmCharts.wpChartData.file );`
-
-= Are there any filters available?
+= Can I insert a chart from PHP instead of a shortcode? =
 
 Yes:
 
-*   amcharts_shortcode_data ( $data - parsed data passed in via data-* parameters of the shortcode, $atts )
-*   amcharts_shortcode_resources ( $resources - text data from resources box, $atts )
-*   amcharts_shortcode_libs ( $libs - array of resouces, $atts )
-*   amcharts_shortcode_javascript ( $javascript - JavaScript portion of the chart, $atts )
-*   amcharts_shortcode_html ( $html - HTML portion of the chart, $atts )
+`<?php amcharts_insert( $chart_id ); ?>`
 
-= Is this plugin WPML-compatible?
+Or get the chart object:
 
-Yup. It fully supports WPML. You can create language-specific versions of the charts and maps. The plugin will automatically select proper language when displaying it.
+`<?php $chart = amcharts_get( $chart_id ); ?>`
+
+It has these properties:
+
+* title - the chart title
+* post - the chart's WP post object
+* resources - a list of resource URLs
+* html - the HTML code
+* javascript - the JavaScript code
+
+= Can I pass custom parameters to a chart via shortcode? =
+
+Yes. Any parameter prefixed with `data-` is passed to the chart code in the global `AmCharts.wpChartData` object.
+
+For example:
+
+`[amcharts id="pie-1" data-file="data1.csv" data-sort="asc"]`
+
+This adds the following **before** the chart code:
+
+`AmCharts.wpChartData = { "file": "data1.csv", "sort": "asc" }`
+
+You can then use the values in your chart code, e.g. `AmCharts.wpChartData.file`.
+
+= Are there any filters? =
+
+Yes:
+
+* `amcharts_shortcode_data` ( $data - data passed in via `data-*` shortcode parameters, $atts )
+* `amcharts_shortcode_resources` ( $resources - text from the Resources box, $atts )
+* `amcharts_shortcode_libs` ( $libs - array of resources, $atts )
+* `amcharts_shortcode_javascript` ( $javascript - JavaScript part of the chart, $atts )
+* `amcharts_shortcode_html` ( $html - HTML part of the chart, $atts )
+
+= Is this plugin WPML-compatible? =
+
+Yes. You can create language-specific versions of charts and maps, and the plugin picks the right one for the current language.
 
 == Screenshots ==
 
-1. Plugin configuration. Either use amCharts-hosted free libraries or your own. Set default code per chart/map type.
-2. Easily create new charts or maps using presets right from the Admin menu.
-3. Modify resources, HTML or JavaScript portion of the chart. Or apply defaults right from the edit screen.
-4. Insert chart easily into body of the post or page using button from the rich editor tool belt. The charts are inserted as Wordpress shortcodes.
-5. Select from the available charts or maps. No coding required.
-6. Embed a chart created in Live Editor directly into your posts or pages.
-7. The chart shortcodes are replaced with the actual charts when page renders.
+1. Charts and maps rendered on a page.
+2. Add a chart with the "amCharts: Chart or Map" block in the block editor.
+3. Pick which chart or map the block should show.
+4. All your charts and maps, with ready-to-use shortcodes. Start a new one from any of 18 chart types.
+5. Edit a chart's resources, HTML and JavaScript.
+6. Plugin settings: amCharts version, permissions, and CDN or self-hosted libraries.
 
 == Changelog ==
+
+= 1.4.9 =
+* New: embed charts published with amCharts Chart Maker (https://live.amcharts.com/) by pasting their link, or with the "amCharts Chart Maker" block.
+* Removed the old Live Editor embed, which no longer works, and its "Live Editor Integration" setting.
+* New translations: Spanish, French, Portuguese (Brazil) and Portuguese (Portugal). Updated Lithuanian.
+* The block now uses the amCharts logo as its icon.
+* Fixed a PHP warning when passing `data-*` shortcode parameters in some cases.
+* Updated plugin directory assets and screenshots.
 
 = 1.4.8 =
 * Tested up to WP 7.2.0.
@@ -157,7 +160,7 @@ Yup. It fully supports WPML. You can create language-specific versions of the ch
 
 = 1.4.3 =
 * New setting: "User capabilities". Allows setting which capabilities must a user have in order to be able to edit charts.
-* Ciontributor role users are now not allowed to create charts by default. Changeable in Settings.
+* Contributor role users are now not allowed to create charts by default. Changeable in Settings.
 * Tested up to WP 6.5.2.
 
 = 1.4.2 =
@@ -167,12 +170,12 @@ Yup. It fully supports WPML. You can create language-specific versions of the ch
 * Minor XSS vulnerability fixed.
 
 = 1.4 =
-* Tested up tp WP 6.1.
+* Tested up to WP 6.1.
 * Added amCharts 5 support.
 
 = 1.3 =
 * Chart popup will now open faster since it uses built-in "thickbox" and in-line code rather than `<iframe>`.
-* Some PHP warnings has been fixed in debug mode.
+* Some PHP warnings have been fixed in debug mode.
 * Plugin now uses CodeMirror library bundled with WP if available.
 
 = 1.2.3 =
@@ -202,7 +205,7 @@ Yup. It fully supports WPML. You can create language-specific versions of the ch
 * Fixed warnings in WP debug mode
 
 = 1.1.2 =
-* Local reseource list refresh was omitting theme files
+* Local resource list refresh was omitting theme files
 
 = 1.1.1 =
 * Fixed minor PHP7 incompatibility
@@ -219,7 +222,7 @@ Yup. It fully supports WPML. You can create language-specific versions of the ch
 * Remote resources now use "//" protocol prefix so that it inherits either http or https depending on what the website uses
 
 = 1.0.17 =
-* Decode values of "data-*"" attributes passed in from shorcode
+* Decode values of "data-*" attributes passed in from shortcode
 
 = 1.0.16 =
 * Fixed an error passing data that had "=" in it

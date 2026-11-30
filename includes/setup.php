@@ -148,7 +148,7 @@ function amcharts_shortcode ( $atts ) {
   $pass = array();
   foreach ( $atts as $att => $att_val ) {
     if ( is_int( $att ) ) {
-      list( $att, $att_val ) = explode( '=', $att_val, 1 );
+      list( $att, $att_val ) = array_pad( explode( '=', $att_val, 2 ), 2, '' );
       $att_val = str_replace( '"', '', $att_val );
     }
     if ( 0 === strpos( $att , 'data-' ) ) {
@@ -324,23 +324,14 @@ function amcharts_deactivate () {
 }
 
 /**
- * Adding support for oEmbed Live Editor
+ * oEmbed support for charts published with amCharts Chart Maker
+ * (https://live.amcharts.com/). Pasting a chart link, e.g.
+ * https://chart.amcharts.com/<handle>/<slug>, on its own line embeds it.
  */
 
-wp_oembed_add_provider( 'https://live.amcharts.com/*', 'https://live.amcharts.com/oembed/' );
-wp_oembed_add_provider( 'http://live.amcharts.com/*', 'http://live.amcharts.com/oembed/' );
+define( 'AMCHARTS_CHART_MAKER_URL', 'https://live.amcharts.com/' );
 
-/**
- * A filter to add custom parameters to oEmbed url
- */
-
-add_filter( 'oembed_fetch_url', 'amcharts_oembed_fetch_url', 10, 3 );
-function amcharts_oembed_fetch_url( $provider, $url, $args ) {
-  if ( false !== strpos( $provider, 'live.amcharts.com' ) && !empty( $args['src'] ) ) {
-    $provider = add_query_arg( 'src', $args['src'], $provider );
-  }
-  return $provider;
-}
+wp_oembed_add_provider( '#^https://chart\.amcharts\.com/[a-z0-9-]+/[a-z0-9-]+/?$#', 'https://live.amcharts.com/api/oembed', true );
 
 /**
  * Manage plugin version upgrades
