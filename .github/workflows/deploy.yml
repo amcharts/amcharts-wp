@@ -1,0 +1,30 @@
+name: Deploy to WordPress.org
+
+on:
+  push:
+    tags:
+      - '*'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches plugin version
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          for v in \
+            "$(grep -m1 '^Version:' amcharts.php | awk '{print $2}')" \
+            "$(grep -m1 '^Stable tag:' readme.txt | awk '{print $3}')"; do
+            if [ "$v" != "$TAG" ]; then
+              echo "::error::Tag $TAG does not match plugin version $v"
+              exit 1
+            fi
+          done
+
+      - uses: 10up/action-wordpress-plugin-deploy@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: amcharts-charts-and-maps
