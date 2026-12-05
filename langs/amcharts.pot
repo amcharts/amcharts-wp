@@ -523,7 +523,7 @@ msgid "Try Chart Maker"
 msgstr ""
 
 #: lib/block/amcharts_block.js:128
-msgid "amCharts Chart Maker"
+msgid "Chart Maker link (embed)"
 msgstr ""
 
 #: lib/block/amcharts_block.js:129

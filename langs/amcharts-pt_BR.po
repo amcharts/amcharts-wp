@@ -526,8 +526,8 @@ msgid "Try Chart Maker"
 msgstr "Experimente o Chart Maker"
 
 #: lib/block/amcharts_block.js:128
-msgid "amCharts Chart Maker"
-msgstr "amCharts Chart Maker"
+msgid "Chart Maker link (embed)"
+msgstr "Link do Chart Maker (incorporar)"
 
 #: lib/block/amcharts_block.js:129
 msgid "Embed a chart or map published with amCharts Chart Maker."
