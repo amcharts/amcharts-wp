@@ -1,14 +1,14 @@
-=== amCharts: Charts and Maps ===
+=== amCharts: Code-based Charts ===
 Contributors: martynasma
 Tags: charts, maps, graphs, data visualization, amcharts
 Requires at least: 3.5
 Tested up to: 7.2.0
-Version: 1.4.9
-Stable tag: 1.4.9
+Version: 1.4.10
+Stable tag: 1.4.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Add interactive amCharts charts and maps to your posts and pages using a block, a shortcode or PHP.
+Write interactive amCharts charts and maps in code, then add them to your posts and pages using a block, a shortcode or PHP.
 
 == Description ==
 
@@ -131,6 +131,9 @@ Yes. You can create language-specific versions of charts and maps, and the plugi
 6. Plugin settings: amCharts version, permissions, and CDN or self-hosted libraries.
 
 == Changelog ==
+
+= 1.4.10 =
+* Renamed the plugin from "amCharts: Charts and Maps" to "amCharts: Code-based Charts". Nothing else changes.
 
 = 1.4.9 =
 * New: embed charts published with amCharts Chart Maker (https://live.amcharts.com/) by pasting their link, or with the "amCharts Chart Maker" block.

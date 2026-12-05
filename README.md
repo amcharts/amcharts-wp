@@ -1,4 +1,4 @@
-# amCharts: Charts and Maps for WordPress
+# amCharts: Code-based Charts for WordPress
 
 Add interactive [amCharts](https://www.amcharts.com/) charts and maps to WordPress posts and pages using a block, a shortcode or PHP.
 
@@ -12,8 +12,8 @@ Add interactive [amCharts](https://www.amcharts.com/) charts and maps to WordPre
 3. Tag the commit with the version and push the tag:
 
    ```
-   git tag 1.4.9
-   git push origin 1.4.9
+   git tag 1.4.10
+   git push origin 1.4.10
    ```
 
 The [deploy workflow](.github/workflows/deploy.yml) publishes the tag to WordPress.org SVN, including the directory assets (icon, banner, screenshots) in `.wordpress-org/`.
