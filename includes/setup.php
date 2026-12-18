@@ -326,12 +326,13 @@ function amcharts_deactivate () {
 /**
  * oEmbed support for charts published with amCharts Chart Maker
  * (https://live.amcharts.com/). Pasting a chart link, e.g.
- * https://chart.amcharts.com/<handle>/<slug>, on its own line embeds it.
+ * https://amcharts.page/<handle>/<slug>, on its own line embeds it. Older
+ * links on chart.amcharts.com still work.
  */
 
 define( 'AMCHARTS_CHART_MAKER_URL', 'https://live.amcharts.com/' );
 
-wp_oembed_add_provider( '#^https://chart\.amcharts\.com/[a-z0-9-]+/[a-z0-9-]+/?$#', 'https://live.amcharts.com/api/oembed', true );
+wp_oembed_add_provider( '#^https://(amcharts\.page|chart\.amcharts\.com)/[a-z0-9-]+/[a-z0-9-]+/?$#', 'https://live.amcharts.com/api/oembed', true );
 
 /**
  * Manage plugin version upgrades

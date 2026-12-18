@@ -327,7 +327,7 @@ function amcharts_admin_footer () {
 					<p class="description"><?php _e( 'Publish your chart in amCharts Chart Maker, then paste its link into the field above.', 'amcharts' ); ?></p>
 					<p class="description"><?php
 						/* translators: %s: example chart link */
-						printf( __( 'For example: %s', 'amcharts' ), 'https://chart.amcharts.com/your-name/your-chart' );
+						printf( __( 'For example: %s', 'amcharts' ), 'https://amcharts.page/your-name/your-chart' );
 					?></p>
 					<p>
 						<input type="text" value="" id="live-editor-width" placeholder="<?php esc_attr_e( 'Width (default: 600)', 'amcharts' ); ?>" class="fat" />

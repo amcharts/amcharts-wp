@@ -3,8 +3,8 @@ Contributors: amcharts, martynasma
 Tags: charts, maps, graphs, data visualization, amcharts
 Requires at least: 3.5
 Tested up to: 7.2.0
-Version: 1.4.10
-Stable tag: 1.4.10
+Version: 1.4.11
+Stable tag: 1.4.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -67,7 +67,7 @@ New installs use amCharts 5. You can switch to amCharts 4 or 3 in the plugin set
 
 Not in the plugin itself: there you edit the chart's HTML and JavaScript directly, starting from working code for each chart type.
 
-To build charts visually, use [amCharts Chart Maker](https://live.amcharts.com/). Publish your chart there, then paste its link (e.g. `https://chart.amcharts.com/your-name/your-chart`) on its own line in a post or page, or use the "Chart Maker link (embed)" block. In the classic editor, use the Chart Maker tab in the amCharts popup.
+To build charts visually, use [amCharts Chart Maker](https://live.amcharts.com/). Publish your chart there, then paste its link (e.g. `https://amcharts.page/your-name/your-chart`) on its own line in a post or page, or use the "Chart Maker link (embed)" block. In the classic editor, use the Chart Maker tab in the amCharts popup.
 
 For examples and docs, see the [amCharts 5 documentation](https://docs.amcharts.com/v5/).
 
@@ -131,6 +131,9 @@ Yes. You can create language-specific versions of charts and maps, and the plugi
 6. Plugin settings: amCharts version, permissions, and CDN or self-hosted libraries.
 
 == Changelog ==
+
+= 1.4.11 =
+* Embed Chart Maker charts from their new address, https://amcharts.page/. Links on chart.amcharts.com still work.
 
 = 1.4.10 =
 * Renamed the plugin from "amCharts: Charts and Maps" to "amCharts: Code-based Charts". Existing charts and sites are not affected.

@@ -1,7 +1,7 @@
 <?php
 /**
  * @package amcharts
- * @version 1.4.10
+ * @version 1.4.11
  */
 /*
 Plugin Name: amCharts: Code-based Charts
@@ -9,8 +9,8 @@ Description: Use this plugin to easily add interactive charts and maps using amC
 Author: amCharts
 Requires at least: 3.5
 Tested up to: 7.2.0
-Version: 1.4.10
-Stable tag: 1.4.10
+Version: 1.4.11
+Stable tag: 1.4.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: amcharts
@@ -33,7 +33,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
 // defaults
-define( 'AMCHARTS_VERSION', '1.4.10' );
+define( 'AMCHARTS_VERSION', '1.4.11' );
 define( 'AMCHARTS_BASE', __FILE__ );
 define( 'AMCHARTS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AMCHARTS_BASE_URL', plugins_url( '', __FILE__ ) );
