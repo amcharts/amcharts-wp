@@ -528,17 +528,25 @@ function amcharts_settings_show() {
 add_action( 'wp_ajax_amcharts_find_me', 'amcharts_find_me' );
 
 function amcharts_find_me () {
+  check_ajax_referer( AMCHARTS_NONCE, 'nonce' );
+  if ( ! current_user_can( 'manage_options' ) )
+    wp_die( '', 403 );
+
   $settings = get_option( 'amcharts_options', amcharts_get_defaults() );
   amcharts_find_me_branch( '', false, isset( $settings['version'] ) ? $settings['version'] : '5' );
   die();
 }
 
-function amcharts_find_me_branch ( $path, $paths = false, $version = '3' ) {
+function amcharts_find_me_branch ( $path, $paths = false, $version = '3', $depth = 0 ) {
   //echo $path . "\n";
   if ( false === $paths )
     $paths = array();
+  if ( $depth > 10 )
+    return;
   $dir = ABSPATH . $path;
-  $files = scandir( $dir );
+  $files = @scandir( $dir );
+  if ( false === $files )
+    return;
   foreach ( $files as $file ) {
     if ( in_array( $file, array( '.', '..' ) ) ) {
       continue;
@@ -552,8 +560,8 @@ function amcharts_find_me_branch ( $path, $paths = false, $version = '3' ) {
         $paths[] = $path;
       }
     }
-    elseif ( is_dir( $dir . $file . '/' ) ) {
-      amcharts_find_me_branch( $path . $file . '/', $paths );
+    elseif ( is_dir( $dir . $file . '/' ) && ! is_link( $dir . $file ) ) {
+      amcharts_find_me_branch( $path . $file . '/', $paths, $version, $depth + 1 );
     }
   }
 }

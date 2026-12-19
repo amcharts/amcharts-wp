@@ -3,8 +3,8 @@ Contributors: amcharts, martynasma
 Tags: charts, maps, graphs, data visualization, amcharts
 Requires at least: 3.5
 Tested up to: 7.2.0
-Version: 1.4.11
-Stable tag: 1.4.11
+Version: 1.4.12
+Stable tag: 1.4.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,13 @@ Yes. You can create language-specific versions of charts and maps, and the plugi
 6. Plugin settings: amCharts version, permissions, and CDN or self-hosted libraries.
 
 == Changelog ==
+
+= 1.4.12 =
+* Security: added permission and nonce checks to admin AJAX requests, and limited the library path search.
+* Security: chart code (Resources, HTML, JavaScript) can now only be changed by users allowed to post unfiltered HTML. The same applies to chart previews.
+* Security: the [amcharts] shortcode only shows published charts.
+* Escaped chart titles in the classic editor chart picker.
+* Fixed: "Apply default code" now lists all chart types for the selected amCharts version, and every template applies correctly.
 
 = 1.4.11 =
 * Embed Chart Maker charts from their new address, https://amcharts.page/. Links on chart.amcharts.com still work.

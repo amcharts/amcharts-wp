@@ -133,8 +133,13 @@ function amcharts_shortcode ( $atts ) {
     ) ) ) {
     $id = $chart[0];
   }
-  else if ( !$chart = get_post( $id ) )
-    return '';
+  // then by ID, published charts only
+  else {
+    $chart = get_post( absint( $id ) );
+    if ( ! $chart || 'amchart' != $chart->post_type || 'publish' != $chart->post_status )
+      return '';
+    $id = $chart->ID;
+  }
 
   // increment instance
   amcharts_increment_instance();
@@ -284,7 +289,7 @@ function amcharts_wp_footer () {
 add_filter( 'template_include', 'amcharts_preview_template', 99 );
 function amcharts_preview_template( $template ) {
 
-  if ( isset( $_GET['amcharts_preview'] ) && wp_verify_nonce( $_GET['nonce'], AMCHARTS_NONCE ))
+  if ( isset( $_GET['amcharts_preview'], $_GET['nonce'] ) && wp_verify_nonce( $_GET['nonce'], AMCHARTS_NONCE ) && current_user_can( 'unfiltered_html' ) )
     $template = AMCHARTS_DIR . '/includes/preview.php';
 
   return $template;

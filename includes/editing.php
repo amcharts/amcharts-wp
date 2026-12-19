@@ -154,14 +154,17 @@ function amcharts_javascript_box ( $post ) {
 function amcharts_defaults_box ( $post ) {
 	// get available resources and chart types
 	$settings = get_option( 'amcharts_options', amcharts_get_defaults() );
-	$chart_types = amcharts_get_chart_types();
+	$chart_types = amcharts_get_chart_types( isset( $settings['version'] ) ? $settings['version'] : amcharts_get_lib_version() );
 	?>
-	
+
 	<p>
 		<select id="amcharts-chart-type-default">
 			<option value=""><?php echo esc_attr( __( 'Select a chart type to apply', 'amcharts' ) ); ?></option>
-			<?php foreach ( $chart_types as $chart_type => $chart_type_name ) { ?>
-			<option value="<?php echo $chart_type; ?>"><?php echo $chart_type_name; ?></option>
+			<?php foreach ( $chart_types as $chart_type => $chart_type_name ) {
+				if ( ! isset( $settings['chart_types'][ $chart_type ] ) )
+					continue;
+				?>
+			<option value="<?php echo esc_attr( $chart_type ); ?>"><?php echo esc_html( $chart_type_name ); ?></option>
 			<?php } ?>
 		</select>
 		<input type="button" class="button" id="amcharts-apply-default" value="<?php echo esc_attr( __( 'Apply', 'amcharts' ) ); ?>" disabled="disabled" />
@@ -235,10 +238,29 @@ function amcharts_save_post ( $post_id ) {
 	}
 	
 	// now let's save
-	update_post_meta( $post_id, '_amcharts_resources', trim( $_POST['resources'] ) );
-	update_post_meta( $post_id, '_amcharts_html', trim( $_POST['html'] ) );
-	update_post_meta( $post_id, '_amcharts_javascript', trim( $_POST['javascript'] ) );
-	update_post_meta( $post_id, '_amcharts_slug', trim( $_POST['slug'] ) );
+	// chart code is output unfiltered, so only users allowed to post raw HTML may change it
+	if ( current_user_can( 'unfiltered_html' ) ) {
+		update_post_meta( $post_id, '_amcharts_resources', trim( $_POST['resources'] ) );
+		update_post_meta( $post_id, '_amcharts_html', trim( $_POST['html'] ) );
+		update_post_meta( $post_id, '_amcharts_javascript', trim( $_POST['javascript'] ) );
+	}
+	update_post_meta( $post_id, '_amcharts_slug', sanitize_text_field( $_POST['slug'] ) );
+}
+
+/**
+ * Tell users without the unfiltered_html capability that chart code won't be saved
+ */
+
+add_action( 'admin_notices', 'amcharts_unfiltered_html_notice' );
+function amcharts_unfiltered_html_notice () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'amchart' != $screen->post_type || 'post' != $screen->base || current_user_can( 'unfiltered_html' ) )
+		return;
+	?>
+	<div class="notice notice-warning">
+		<p><?php _e( 'Your account is not allowed to add unfiltered HTML or JavaScript, so changes to the chart code (Resources, HTML and JavaScript) will not be saved.', 'amcharts' ); ?></p>
+	</div>
+	<?php
 }
 
 /**
@@ -392,6 +414,7 @@ function amcharts_admin_footer () {
 				var query = jQuery( '#post-search' ).val();
 				var data = {
 					'action': 'amcharts_get_posts',
+					'nonce': '<?php echo esc_js( wp_create_nonce( AMCHARTS_NONCE ) ); ?>',
 					'query': query
 				};
 				<?php if ( isset( $_GET['l'] ) ) { ?>
@@ -412,13 +435,18 @@ function amcharts_admin_footer () {
 
 add_action( 'wp_ajax_amcharts_get_posts', 'amcharts_get_posts' );
 function amcharts_get_posts() {
+	check_ajax_referer( AMCHARTS_NONCE, 'nonce' );
+	if ( ! current_user_can( 'edit_posts' ) && ! current_user_can( 'edit_pages' ) )
+		wp_die( '', 403 );
+
 	$query = array(
 		'post_type'					=> 'amchart',
 		'posts_per_page'		=> 20,
 		//'suppress_filters'	=> false
 	);
-	if ( '' != $_POST['query'] ) {
-		$query['s'] = $_POST['query'];
+	$search = isset( $_POST['query'] ) ? sanitize_text_field( wp_unslash( $_POST['query'] ) ) : '';
+	if ( '' != $search ) {
+		$query['s'] = $search;
 		?><h2><?php _e( 'Search results', 'amcharts' ); ?></h2><?php
 	}
 	else {
@@ -435,7 +463,7 @@ function amcharts_get_posts() {
 		$newposts = array();
 		global $sitepress;
 		$default_language = $sitepress->get_current_language();
-		$current_language = $_POST['language'];
+		$current_language = isset( $_POST['language'] ) ? sanitize_text_field( wp_unslash( $_POST['language'] ) ) : '';
 		foreach( $posts as $post ) {
 			$args = array(
 				'element_id'		=> $post->ID,
@@ -456,7 +484,7 @@ function amcharts_get_posts() {
 		$id = $post->ID;
 		$slug = get_post_meta( $id, '_amcharts_slug', true );
 		?>
-		<li class="post" id="<?php echo '' != $slug ? esc_attr( $slug ) : $id; ?>"><?php echo $post->post_title; ?></li>
+		<li class="post" id="<?php echo '' != $slug ? esc_attr( $slug ) : absint( $id ); ?>"><?php echo esc_html( $post->post_title ); ?></li>
 		<?php
 	}
 	?></ul><?php
